@@ -1,0 +1,4 @@
+# NEVER commit: holds the live Reddit session cookies for Travis's account.
+chrome-profile/
+evidence/*.png
+__pycache__/
