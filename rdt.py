@@ -9,11 +9,79 @@ Data comes from Reddit's own JSON endpoints, fetched from inside the logged-in
 page (same-origin, his cookies, his rate limits). No DOM scraping, no scraping
 service, no second account.
 """
-import argparse, json, re, sys, textwrap, time
+import argparse, json, os, random, re, sys, textwrap, time
 from playwright.sync_api import sync_playwright
 
 CDP_PORT = 9333
 CDP = f"http://127.0.0.1:{CDP_PORT}"
+
+
+# ---------------------------------------------------------------- pacing
+# Every rdt command is a separate process, so the pace has to live on disk or it
+# resets to zero on each call. This is the whole throttle: read state, wait,
+# write state. Fails CLOSED - if the budget is spent the command refuses to run.
+PACE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "evidence", "pacing.json")
+
+MIN_GAP_S   = 4.0    # floor between any two reddit requests
+MAX_GAP_S   = 9.0    # jittered ceiling, so the interval is never a machine constant
+BURST_N     = 25     # max requests per BURST_WINDOW_S
+BURST_WINDOW_S = 600
+DAILY_N     = 400    # max requests per rolling 24h
+QUIET_START, QUIET_END = 2, 7   # local hours we do not browse at all
+
+
+def _pace_load():
+    try:
+        return json.load(open(PACE_FILE))
+    except Exception:
+        return {"last": 0.0, "reqs": [], "ratelimit": {}}
+
+
+def _pace_save(st):
+    st["reqs"] = [t for t in st["reqs"] if t > time.time() - 86400]
+    os.makedirs(os.path.dirname(PACE_FILE), exist_ok=True)
+    json.dump(st, open(PACE_FILE, "w"), indent=1)
+
+
+def throttle(force=False):
+    """Block until it is polite to make the next request, or refuse."""
+    st = _pace_load()
+    now = time.time()
+    hour = time.localtime(now).tm_hour
+    if QUIET_START <= hour < QUIET_END and not force:
+        raise SystemExit(f"quiet hours ({QUIET_START:02d}:00-{QUIET_END:02d}:00 local, "
+                         f"now {hour:02d}:00). A person would be asleep; so is this. --force overrides.")
+    recent = [t for t in st["reqs"] if t > now - BURST_WINDOW_S]
+    if len(recent) >= BURST_N:
+        wait = int(recent[0] + BURST_WINDOW_S - now) + 1
+        raise SystemExit(f"burst budget spent ({len(recent)}/{BURST_N} in the last "
+                         f"{BURST_WINDOW_S//60}min). Wait {wait}s.")
+    day = [t for t in st["reqs"] if t > now - 86400]
+    if len(day) >= DAILY_N:
+        raise SystemExit(f"daily budget spent ({len(day)}/{DAILY_N} in 24h). Stop for today.")
+    gap = random.uniform(MIN_GAP_S, MAX_GAP_S)
+    due = st["last"] + gap
+    if due > now:
+        time.sleep(due - now)
+    st["last"] = time.time()
+    st["reqs"].append(st["last"])
+    _pace_save(st)
+
+
+def _record_ratelimit(headers):
+    """Reddit tells us the real remaining budget. Store it rather than guess it."""
+    keep = {k: v for k, v in (headers or {}).items() if k.lower().startswith("x-ratelimit")}
+    if not keep:
+        return
+    st = _pace_load()
+    st["ratelimit"] = {"at": time.time(), **keep}
+    _pace_save(st)
+    try:
+        if float(keep.get("x-ratelimit-remaining", 999)) < 20:
+            print(f"!! reddit says x-ratelimit-remaining="
+                  f"{keep['x-ratelimit-remaining']} - back off", file=sys.stderr)
+    except ValueError:
+        pass
 
 
 # ---------------------------------------------------------------- plumbing
@@ -29,21 +97,30 @@ def attach(p):
     return b, page
 
 
-def api(page, path, tries=3):
-    """GET a reddit JSON endpoint from inside the logged-in page."""
+_FORCE = False
+
+
+def api(page, path, tries=3, force=None):
+    """GET a reddit JSON endpoint from inside the logged-in page. Throttled."""
     js = """async (p) => {
         const r = await fetch(p, {credentials: 'same-origin',
                                   headers: {'Accept': 'application/json'}});
+        const h = {}; r.headers.forEach((v, k) => h[k] = v);
         return {status: r.status, ct: r.headers.get('content-type') || '',
-                body: (await r.text()).slice(0, 3000000)};
+                headers: h, body: (await r.text()).slice(0, 3000000)};
     }"""
     last = None
-    for _ in range(tries):
+    for attempt in range(tries):
+        throttle(force=_FORCE if force is None else force)
         res = page.evaluate(js, path)
         last = res
+        _record_ratelimit(res.get("headers"))
         if res["status"] == 200 and "json" in res["ct"]:
             return json.loads(res["body"])
-        page.wait_for_timeout(1200)
+        if res["status"] in (429, 503):
+            print(f"!! reddit {res['status']} on {path} - backing off "
+                  f"{30 * (attempt + 1)}s", file=sys.stderr)
+            time.sleep(30 * (attempt + 1))
     raise SystemExit(f"reddit said {last['status']} for {path} "
                      f"(ct={last['ct']}). Logged in? body: {last['body'][:200]}")
 
@@ -248,6 +325,24 @@ def cmd_open(page, a):
     print(f"opened {page.url}")
 
 
+def cmd_budget(page, a):
+    st = _pace_load()
+    now = time.time()
+    recent = [t for t in st["reqs"] if t > now - BURST_WINDOW_S]
+    day = [t for t in st["reqs"] if t > now - 86400]
+    print(f"pace       : 1 request per {MIN_GAP_S:.0f}-{MAX_GAP_S:.0f}s, jittered")
+    print(f"burst      : {len(recent)}/{BURST_N} used in the last {BURST_WINDOW_S//60} min")
+    print(f"daily      : {len(day)}/{DAILY_N} used in the last 24h")
+    print(f"quiet hours: {QUIET_START:02d}:00-{QUIET_END:02d}:00 local "
+          f"(now {time.strftime('%H:%M')})")
+    rl = st.get("ratelimit") or {}
+    if rl:
+        print(f"reddit says: " + "  ".join(f"{k}={v}" for k, v in rl.items() if k != "at")
+              + f"   (measured {ago(rl['at'])} ago)")
+    else:
+        print("reddit says: no x-ratelimit headers seen yet")
+
+
 # ---------------------------------------------------------------- cli
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
@@ -303,7 +398,14 @@ def main():
     s = sp.add_parser("open", help="navigate the window")
     s.add_argument("url"); s.set_defaults(fn=cmd_open)
 
+    s = sp.add_parser("budget", help="how much browsing budget is left right now")
+    s.set_defaults(fn=cmd_budget)
+
+    ap.add_argument("--force", action="store_true",
+                    help="override quiet hours (does not override burst/daily caps)")
     a = ap.parse_args()
+    if getattr(a, "force", False):
+        globals()["_FORCE"] = True
     with sync_playwright() as p:
         b, page = attach(p)
         try:

@@ -1,0 +1,185 @@
+=================== r/ChristianDating
+r/ChristianDating  40,855 subs  active=None  over18=False
+  submission_type=any  flair_required=True  restricted=public
+  Meet other Christians for a meaningful relationship or helpful advice.
+
+  RULES (verbatim, from /about/rules.json):
+   1. Be respectful
+      As brothers and sisters in Christ, we seek to deal with each other in love.  Be respectful; no
+      insults, name-calling, or mocking. No personal attacks. No profanity.   No discouraging users
+      from participation.  Please seek to be constructive and kind, especially in disagreement. If you
+      see a post or comment breaking sub rules, please report it and move on.
+   2. Fits the purpose of this sub
+      As Christians, we believe dating is for discerning a partner for marriage, and sexual intimacy
+      is reserved for the loving trust between one man and one woman in an exclusive lifelong
+      marriage.   Intro posts are for Christians only.  Intro posts with evidence of porn/kink account
+      history will be removed at mod discretion.   Content/users promoting approaches antithetical to
+      the Christian perspective (e.g. hookups, premarital sex, 3rd wave feminism, incel idealogies)
+      will be similarly removed.
+   3. Nicene Creed
+      Any posts or comments which seek to undermine the Christian faith and its biblical message will
+      not be allowed. See [Nicene
+      Creed](https://en.m.wikipedia.org/wiki/English_versions_of_the_Nicene_Creed) for reference. The
+      Nicene Creed is widely adhered by Roman Catholic, Orthodox, and Protestant denominations.   No
+      accusations of not being Christian over nonsalvation issues.
+   4. Introduction requirements 
+      Intros are for Christians only (See Nicene Creed). Singles and/or legally &amp; biblically
+      divorced only. 18+ only.   Title format: [Age]F/M Location   e.g. *47F South Africa*    Intros
+      must be detailed, see [Intro
+      Template](https://www.reddit.com/r/ChristianDating/comments/16dvhvr/intro_post_template/).
+      Please include:   - your faith   - age range   - open to long distance/relocate?  No intro
+      spamming; please wait 1 month before reposting. New/low karma accounts may be caught in spam
+      filter.
+   5. No vent/rant posts
+      Posts sharing opinions or personal experiences must include asking for advice, encouragement, or
+      input from the community.   There is an expectation that as OP you will respond to advice &amp;
+      engage in the conversation.   Venting/rants are discouraged in this sub. Ask: have I already
+      made up my mind? Am I only looking to argue? If so, your post may be a vent/rant post.
+   6. Be relevant &amp; helpful
+      We want to help &amp; encourage each other.  Posts:   1. Be relevant to Christians &amp; dating
+      2. Formatted &amp; concise    3. Descriptive title    Good titles:   "How do I...?"
+      "Encouragement for..."   "Thoughts on..."    Comments:   a) Be relevant to the post topic   b)
+      Be constructive &amp; helpful to OP    No spamming. No link posts without context.   Content
+      that incites others without adding value, or deemed more harmful than helpful will be removed at
+      mod discretion.
+   7. No negative stereotyping
+      Negative generalisations tend to foster an us vs. them attitude, which we want to avoid on this
+      sub. We are an international sub, and what is common in your circles may not be true in others.
+      Please avoid negative generalisations and instead share personal observations or statistical
+      trends. E.g:  Avoid:  "Women always..." "Men are..." "These people usually/tend to...."  Try:
+      "A lot of women I've met..." "In my personal experience..." "A study I read shows that 80% of
+      ..."
+   8. No pot-stirring
+      We aim to correct each other in love. No witch-hunting, gossip, slander, smear campaigns.
+      Concerns should be addressed privately in DMs, or promptly reported via modmail with evidence,
+      to be warned/banned. Gossip without reporting will be taken as bad faith. Continued accusations
+      during/despite mod ruling is harassment. Public sharing of private DMs may be removed at request
+      of either party.  Mods are members volunteering their time for the community, and will be
+      treated as any other user.
+   9. AI-Generated Content Restrictions
+      AI-generated content is banned unless you are an approved AI user by mods. To request approval,
+      submit a mod ticket explaining your need such as disability or non-native English speaker (not
+      an exhaustive list). Approved users receive the Approved AI User tag. Abuse or low-effort AI
+      content is prohibited even with the tag and may result in content removal and loss of the tag.
+
+  POST REQUIREMENTS (machine-enforced):
+    {
+      "json": {
+        "errors": [
+          [
+            "USER_REQUIRED",
+            "Please log in to do that.",
+=================== r/CatholicDating
+r/CatholicDating  30,666 subs  active=None  over18=False
+  submission_type=any  flair_required=True  restricted=public
+  For when coffee and doughnuts after Mass doesn't cut it.
+
+  RULES (verbatim, from /about/rules.json):
+   1. Minimum Participation Requirements
+      No exceptions.  Participants here must meet a minimum karma requirement.  While the specific
+      karma requirement isn't disclosed to deter spammers, trolls, and karma farming, it is not
+      difficult to achieve through good faith participation on Reddit.  If your posts keep getting
+      deleted, join the sub, and participate in good faith.  The issue will resolve itself.
+   2. No trolling or bad faith engagement
+      Do not engage in trolling or otherwise engage in bad-faith.  Includes:  -Rant or hate towards
+      any group in the form of a question, as well as leading questions, or those asked merely to
+      promote an agenda will be removed.  We reserve the right to make judgement calls on when a
+      particular thread becomes disruptive to the sub, and we are unable to maintain a civil space for
+      the discussion.
+   3. Basic Requirements
+      -Read Rules  -Check Search Bar/FAQ  -Limit of 1 post/day, if this is abused with daily posts,
+      Mods will limit further at their discretion  -Place your response in the description or as a
+      comment, not in the question  -No surveys/market/academic research, or other self-promotion  -No
+      posts indistinguishable from promotional material  -This rule also encompasses M4F or F4M stand-
+      alone posts which are not allowed.  Go to the Matchmaking threads we post every month, or our
+      Discord.
+   4. You must be +18 and single/unmarried/annulled to participate in the matchmaking threads
+      Individuals who are under the age of 18 must refrain from posting on the matchmaking threads.
+      You are married? Don't make it awkward for yourself and us. Get the annulment, then post.
+      Anything short is... bad faith.
+   5. No asking for for DMs, direct messages, PMs, private messages
+      People don't like being harassed. Don't post here asking, “Please dm me,” or everyone on the
+      matchmaking threads asking, "Can I pm you."   It's sketchy, potentially unsafe, and quickly
+      comes across as desperate.  This rule also encompasses M4F or F4M stand-alone posts.  Go to the
+      Matchmaking threads we post every month, or our Discord.
+   6. No frequently asked questions or repetitive posts
+      Certain questions are asked very frequently, overly scrupulous, or are "Is this a sin" question
+      will be removed.    Users should use the search function to find related posts. If you
+      absolutely must ask the question, it's best to 1) Talk to a friend and spiritual advisor; 2) Use
+      the search bar; 3) Then post  Frequently asked questions and repetitive posts will be removed at
+      Mod discretion, taking into consideration frequency of OP posting and when others post the same
+      question.
+   7. No derailing
+      Derailing includes but is not limited to:  -Changing the topic from OP's question  -Making
+      someone else's response about yourself  -Asking unrelated follow-up questions  -Branching into
+      unrelated topics  -"What-about"-ism  -Arguments, slap-fighting, or debating  -Judging or rating
+      other responses  -Meta comments about other responses  -Responding to comments to troll, divide,
+      provoke, or comment on downvoting
+   8. No harassment/personal attacks on other users
+      No harassment/personal attacks on other users.  This also includes being overly scrupulous
+      Civil disagreements can happen, but insults should not. Personal attacks, slurs, bigotry, etc.
+      are not permitted at any time.
+   9. No stand-alone photos, links, videos, venting without being open to advice, or hypotheticals
+      -No stand-alone photos, links, videos  -No venting without seeking advice or feedback  -We can
+      only give advice on things that exist. Fake situations will not be entertained
+  10. No Graceless Generalizations
+      -People are not a hivemind.  Do Not  -ask for mind reading.  -ask for us to justify other
+      people’s behaviors.  -"What do you think of men/women who..."  -assume that all people in a
+      gender, race, or ethnicity do/think something.  Especially if this is in relation to your lack
+      of success in dating  -No Red, black, purple, blue, or other pill theories  -No racism,
+      antisemitism, bigotry against marital status, or relationship history
+  11. No requests for action 
+      Requests for collective action, including for donations, to take surveys, to sign petitions,
+      brigading, or sending users to other subreddits. This includes self-promotion or asking for DMs,
+      direct messages, PMs, private messages, or stand alone M4F or F4M posts
+  12. No anti-Catholic rhetoric or commentary that is un-Catholic
+      This includes scrupulosity, as well as commentary not universally understood and aligning with
+      Catholic teaching.
+  13. Moderator Discretion
+      At times we may remove content not directly linked to these rules. This may include violations
+      of Reddit terms of service, or situations that arise that fall outside the norm for our
+      community.
+
+=================== r/ChristianSingles
+r/ChristianSingles  2,300 subs  active=None  over18=False
+  submission_type=any  flair_required=True  restricted=public
+  A community for people across the single spectrum, including never married, divorced, single parents, widowed, college age, and same sex attracted. This sub is a place to interact with others in your season of life. Feel free to fellowship, encourage each other, and discuss the topics of today. This is not a dating sub (for that, we recommend r/ChristianDating).
+
+  RULES (verbatim, from /about/rules.json):
+   1. Be Respectful
+      As brothers and sisters in Christ, we seek to deal with each other in love.  Be respectful; no
+      insults, name-calling, or mocking. No personal attacks. No profanity.  No discouraging users
+      from participation.  Please seek to be constructive and kind, especially in disagreement. If you
+      see a post or comment breaking sub rules, please report it and move on.
+   2. Fits the purpose of this sub
+      This sub is for Christians to fellowship and interact, not dating. Intro posts are fine, but
+      please be sure they don't come across as a dating profile. For a Christian sub focused on
+      dating, please visit r/ChristianDating.
+   3. Be Relevant and Helpful
+      We want to help and encourage each other.  a) Be relevant to the topic of the post.  b) Be
+      constructive and consider how to be helpful to OP.  c) Have reasonable quality and engage the
+      community. Be concise.  d) No spamming.  Posts and comments that incite others without adding
+      much value, or deemed more harmful than helpful will be removed at mod discretion.
+   4. Post requirements
+      a) No rant/vent posts. Please engage the community by asking for advice or being open to
+      discussion.  b) No repeated posts. Please wait at least 2 weeks.  c) Posts that actively promote
+      approaches antithetical to the Christian perspective will be removed.   New accounts less than a
+      month old or with low karma (&lt;25) may get caught in filter.
+   5. Biblical Perspective
+      No proselytizing others toward a belief system not in alignment with the Bible.  We come from a
+      variety of denominations and backgrounds, but what we all have in common is our Christian faith.
+      Any posts or comments which seek to undermine this Christian faith and message will not be
+      allowed.
+
+  POST REQUIREMENTS (machine-enforced):
+    {
+      "json": {
+        "errors": [
+          [
+            "USER_REQUIRED",
+            "Please log in to do that.",
+            null
+          ]
+        ]
+      }
+    }
